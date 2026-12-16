@@ -2,74 +2,129 @@
 <html lang="ky">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>KOLOKO Parkour</title>
+<script src="https://telegram.org"></script>
 <style>
-  body { margin: 0; overflow: hidden; background: #0b0c10; font-family: sans-serif; touch-action: manipulation; }
-  canvas { display: block; background: linear-gradient(#1f2833, #0b0c10); }
-  #score { position: absolute; top: 20px; left: 20px; color: #66fcf1; font-size: 26px; font-weight: bold; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0c10; font-family: sans-serif; touch-action: manipulation; }
+  canvas { display: block; width: 100vw; height: 100vh; background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%); }
+  #ui { position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; color: #66fcf1; font-size: 22px; font-weight: bold; pointer-events: none; }
 </style>
 </head>
 <body>
-<div id="score">Упай: 0</div>
+<div id="ui">
+  <div id="score">Упай: 0</div>
+  <div id="best">Рекорд: 0</div>
+</div>
 <canvas id="game"></canvas>
 <script>
+if (window.Telegram && window.Telegram.WebApp) {
+  window.Telegram.WebApp.expand();
+}
+
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+
+let W, H, ground;
+function resize() {
+  W = canvas.width = window.innerWidth || 360;
+  H = canvas.height = window.innerHeight || 640;
+  ground = H - 100;
+}
+resize();
+window.addEventListener('resize', resize);
 
 let score = 0;
-let gameOver = false;
-const ground = canvas.height - 90;
+let best = localStorage.getItem('koloko_best') || 0;
+document.getElementById('best').innerText = 'Рекорд: ' + best;
 
-const player = { x: 50, y: ground - 45, w: 40, h: 45, dy: 0, jumpPower: -15, gravity: 0.75, grounded: true };
+let gameOver = false;
+const player = { x: 50, y: 0, w: 42, h: 42, dy: 0, jumpPower: -15, gravity: 0.75, grounded: false };
+player.y = ground - player.h;
+
 let obstacles = [];
 let frame = 0;
 
-function jump() {
-  if (gameOver) { location.reload(); return; }
-  if (player.grounded) { player.dy = player.jumpPower; player.grounded = false; }
+function jump(e) {
+  if (e) e.preventDefault();
+  if (gameOver) {
+    score = 0;
+    document.getElementById('score').innerText = 'Упай: 0';
+    obstacles = [];
+    player.y = ground - player.h;
+    player.dy = 0;
+    gameOver = false;
+    update();
+    return;
+  }
+  if (player.grounded) {
+    player.dy = player.jumpPower;
+    player.grounded = false;
+  }
 }
-window.addEventListener('touchstart', jump);
+window.addEventListener('touchstart', jump, { passive: false });
 window.addEventListener('mousedown', jump);
 
 function update() {
   if (gameOver) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, W, H);
 
-  ctx.fillStyle = '#45a29e';
-  ctx.fillRect(0, ground, canvas.width, 90);
+  ctx.fillStyle = '#0f3460';
+  ctx.fillRect(0, ground, W, 100);
+  ctx.fillStyle = '#66fcf1';
+  ctx.fillRect(0, ground, W, 4);
 
   player.dy += player.gravity;
   player.y += player.dy;
-  if (player.y + player.h >= ground) { player.y = ground - player.h; player.dy = 0; player.grounded = true; }
-
+  if (player.y + player.h >= ground) {
+    player.y = ground - player.h;
+    player.dy = 0;
+    player.grounded = true;
+  }
   ctx.fillStyle = '#66fcf1';
   ctx.fillRect(player.x, player.y, player.w, player.h);
 
   if (frame % 85 === 0) {
-    obstacles.push({ x: canvas.width, y: ground - 40, w: 28, h: 40, speed: 6 + score * 0.15 });
+    let h = 35 + Math.random() * 25;
+    obstacles.push({ x: W, y: ground - h, w: 28, h: h, speed: 6 + score * 0.15 });
   }
 
-  obstacles.forEach((obs, i) => {
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    let obs = obstacles[i];
     obs.x -= obs.speed;
-    ctx.fillStyle = '#ff2e63';
+    ctx.fillStyle = '#e94560';
     ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
 
     if (player.x < obs.x + obs.w && player.x + player.w > obs.x && player.y < obs.y + obs.h && player.y + player.h > obs.y) {
       gameOver = true;
-      ctx.fillStyle = 'white';
+      if (score > best) {
+        best = score;
+        localStorage.setItem('koloko_best', best);
+        document.getElementById('best').innerText = 'Рекорд: ' + best;
+      }
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#fff';
       ctx.font = 'bold 26px sans-serif';
-      ctx.fillText('Оюн бүттү! Кайра ойноо үчүн бас', 20, canvas.height / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Оюн бүттү!', W / 2, H / 2 - 20);
+      ctx.font = '18px sans-serif';
+      ctx.fillText('Кайра баштоо үчүн экранды бас', W / 2, H / 2 + 20);
     }
-    if (obs.x + obs.w < 0) { obstacles.splice(i, 1); score++; document.getElementById('score').innerText = 'Упай: ' + score; }
-  });
+
+    if (obs.x + obs.w < 0) {
+      obstacles.splice(i, 1);
+      score++;
+      document.getElementById('score').innerText = 'Упай: ' + score;
+    }
+  }
 
   frame++;
   requestAnimationFrame(update);
 }
 update();
-</scrip>
+</script>
 </body>
 </html>
+
