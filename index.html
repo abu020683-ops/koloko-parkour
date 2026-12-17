@@ -3,128 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KOLOKO Parkour</title>
+<title>KOLOKO Parkour 3.0</title>
 <script src="https://telegram.org"></script>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0c10; font-family: sans-serif; touch-action: manipulation; }
-  canvas { display: block; width: 100vw; height: 100vh; background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%); }
-  #ui { position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; color: #66fcf1; font-size: 22px; font-weight: bold; pointer-events: none; }
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none}
+body{overflow:hidden;background:#0f172a;font-family:sans-serif;touch-action:manipulation}
+canvas{display:block;width:100vw;height:100vh}
+#ui{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;color:#fff;font-size:16px;font-weight:bold;pointer-events:none;z-index:10}
+.b{background:rgba(15,23,42,.8);padding:7px 12px;border-radius:12px;border:1px solid rgba(56,189,248,.4)}
+#st{position:absolute;top:58px;left:15px;display:flex;gap:8px;pointer-events:none;z-index:10}
+.tag{background:rgba(249,115,22,.9);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:bold;display:none}
+#ov{position:absolute;inset:0;background:rgba(15,23,42,.9);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;z-index:20;text-align:center;padding:20px}
+h1{font-size:30px;color:#38bdf8;margin-bottom:10px}
+p{font-size:14px;color:#cbd5e1;margin-bottom:25px;max-width:310px;line-height:1.5}
+button{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;padding:14px 38px;font-size:20px;font-weight:bold;border-radius:30px;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="ui">
-  <div id="score">Упай: 0</div>
-  <div id="best">Рекорд: 0</div>
+    <div class="b">Упай: <span id="sc">0</span></div>
+    <div class="b">🪙 <span id="cn">0</span></div>
+    <div class="b">🏆 <span id="hs">0</span></div>
 </div>
-<canvas id="game"></canvas>
+<div id="st">
+    <div id="tbTag" class="tag">⚡ УСКОРИТЕЛЬ!</div>
+    <div id="mgTag" class="tag" style="background:rgba(236,72,153,.9)">🧲 МАГНИТ!</div>
+</div>
+<div id="ov">
+    <h1 id="tt">KOLOKO PARKOUR 3.0</h1>
+    <p id="sb">Экранды басып секириңиз (2 жолу секирүү бар).<br>⚡ Ускоритель • 🧲 Магнит • 🟢 Батут • 🪙 Монеталар</p>
+    <button id="btn">ОЙНОО</button>
+</div>
+<canvas id="c"></canvas>
 <script>
-if (window.Telegram && window.Telegram.WebApp) {
-  window.Telegram.WebApp.expand();
-}
-
-const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
-
-let W, H, ground;
-function resize() {
-  W = canvas.width = window.innerWidth || 360;
-  H = canvas.height = window.innerHeight || 640;
-  ground = H - 100;
-}
-resize();
-window.addEventListener('resize', resize);
-
-let score = 0;
-let best = localStorage.getItem('koloko_best') || 0;
-document.getElementById('best').innerText = 'Рекорд: ' + best;
-
-let gameOver = false;
-const player = { x: 50, y: 0, w: 42, h: 42, dy: 0, jumpPower: -15, gravity: 0.75, grounded: false };
-player.y = ground - player.h;
-
-let obstacles = [];
-let frame = 0;
-
-function jump(e) {
-  if (e) e.preventDefault();
-  if (gameOver) {
-    score = 0;
-    document.getElementById('score').innerText = 'Упай: 0';
-    obstacles = [];
-    player.y = ground - player.h;
-    player.dy = 0;
-    gameOver = false;
-    update();
-    return;
-  }
-  if (player.grounded) {
-    player.dy = player.jumpPower;
-    player.grounded = false;
-  }
-}
-window.addEventListener('touchstart', jump, { passive: false });
-window.addEventListener('mousedown', jump);
-
-function update() {
-  if (gameOver) return;
-  ctx.clearRect(0, 0, W, H);
-
-  ctx.fillStyle = '#0f3460';
-  ctx.fillRect(0, ground, W, 100);
-  ctx.fillStyle = '#66fcf1';
-  ctx.fillRect(0, ground, W, 4);
-
-  player.dy += player.gravity;
-  player.y += player.dy;
-  if (player.y + player.h >= ground) {
-    player.y = ground - player.h;
-    player.dy = 0;
-    player.grounded = true;
-  }
-  ctx.fillStyle = '#66fcf1';
-  ctx.fillRect(player.x, player.y, player.w, player.h);
-
-  if (frame % 85 === 0) {
-    let h = 35 + Math.random() * 25;
-    obstacles.push({ x: W, y: ground - h, w: 28, h: h, speed: 6 + score * 0.15 });
-  }
-
-  for (let i = obstacles.length - 1; i >= 0; i--) {
-    let obs = obstacles[i];
-    obs.x -= obs.speed;
-    ctx.fillStyle = '#e94560';
-    ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
-
-    if (player.x < obs.x + obs.w && player.x + player.w > obs.x && player.y < obs.y + obs.h && player.y + player.h > obs.y) {
-      gameOver = true;
-      if (score > best) {
-        best = score;
-        localStorage.setItem('koloko_best', best);
-        document.getElementById('best').innerText = 'Рекорд: ' + best;
-      }
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
-      ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Оюн бүттү!', W / 2, H / 2 - 20);
-      ctx.font = '18px sans-serif';
-      ctx.fillText('Кайра баштоо үчүн экранды бас', W / 2, H / 2 + 20);
+if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.expand();
+const c=document.getElementById('c'),ctx=c.getContext('2d'),scE=document.getElementById('sc'),cnE=document.getElementById('cn'),hsE=document.getElementById('hs'),ov=document.getElementById('ov'),tt=document.getElementById('tt'),sb=document.getElementById('sb'),btn=document.getElementById('btn'),tbTag=document.getElementById('tbTag'),mgTag=document.getElementById('mgTag');
+let W,H;function rz(){W=c.width=innerWidth||360;H=c.height=innerHeight||640}addEventListener('resize',rz);rz();
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();ctx.fill()}
+const ac=new(window.AudioContext||window.webkitAudioContext)();
+function snd(t){if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.connect(g);g.connect(ac.destination);if(t==='j'){o.type='sine';o.frequency.setValueAtTime(280,n);o.frequency.exponentialRampToValueAtTime(550,n+.15);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.01,n+.15);o.start(n);o.stop(n+.15)}else if(t==='c'){o.type='triangle';o.frequency.setValueAtTime(800,n);o.frequency.setValueAtTime(1150,n+.07);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.01,n+.2);o.start(n);o.stop(n+.2)}else if(t==='s'){o.type='sawtooth';o.frequency.setValueAtTime(200,n);o.frequency.exponentialRampToValueAtTime(850,n+.25);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.01,n+.25);o.start(n);o.stop(n+.25)}else if(t==='b'){o.type='square';o.frequency.setValueAtTime(350,n);o.frequency.exponentialRampToValueAtTime(950,n+.3);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.01,n+.3);o.start(n);o.stop(n+.3)}else{o.type='sawtooth';o.frequency.setValueAtTime(250,n);o.frequency.linearRampToValueAtTime(70,n+.4);g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.01,n+.4);o.start(n);o.stop(n+.4)}}
+let run=false,sc=0,cn=0,hs=localStorage.getItem('kolokoHS')||0,spd=5.5,turbo=0,mag=0;hsE.textContent=hs;
+const p={x:70,y:200,w:32,h:32,vy:0,jm:0};let pl=[],co=[],sp=[],sr=[],pw=[],pt=[];
+function pts(x,y,cl,k=8){for(let i=0;i<k;i++)pt.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:1,cl})}
+function init(){sc=0;cn=0;spd=5.5;turbo=0;mag=0;tbTag.style.display='none';mgTag.style.display='none';scE.textContent=0;cnE.textContent=0;p.y=H/2-50;p.vy=0;p.jm=0;pl=[];co=[];sp=[];sr=[];pw=[];pt=[];pl.push({x:30,y:H/2+50,w:350,h:22,tp:0,by:H/2+50,a:0});for(let i=0;i<7;i++)gen()}
+function gen(){
+    const l=pl[pl.length-1],g=80+Math.random()*100,w=105+Math.random()*135,y=Math.max(140,Math.min(H-100,l.y+(Math.random()-.5)*150));
+    let tp=0;
+    if(sc>10){const r=Math.random();if(r<.28)tp=1;else if(r<.48)tp=2}
+    const o={x:l.x+l.w+g,y,w,h:22,tp,by:y,a:Math.random()*6.28,fall:false};
+    pl.push(o);
+    if(Math.random()<.8){const k=Math.floor(Math.random()*3)+1;for(let i=0;i<k;i++)co.push({x:o.x+22+i*28,y:o.y-35,r:9,ok:false,ref:o})}
+    if(o.w>125&&tp===0){
+        const r=Math.random();
+        if(r<.38)sp.push({x:o.x+o.w/2-12,y:o.y-18,w:24,h:18});
+        else if(r<.62)sr.push({x:o.x+o.w-35,y:o.y-10,w:24,h:10});
+        else if(r<.82)pw.push({x:o.x+o.w/2-12,y:o.y-34,w:24,h:24,kind:Math.random()<.5?'t':'m'});
     }
-
-    if (obs.x + obs.w < 0) {
-      obstacles.splice(i, 1);
-      score++;
-      document.getElementById('score').innerText = 'Упай: ' + score;
-    }
-  }
-
-  frame++;
-  requestAnimationFrame(update);
 }
-update();
+function jmp(){if(run&&p.jm<2){p.vy=-12.5;p.jm++;snd('j');pts(p.x+16,p.y+32,'#38bdf8',6)}}
+addEventListener('pointerdown',e=>{if(e.target.tagName!=='BUTTON')jmp()});addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp')jmp()});
+btn.onclick=()=>{ov.style.display='none';init();run=true;requestAnimationFrame(loop)};
+function over(){run=false;snd('o');pts(p.x+16,p.y+16,'#ef4444',18);const tot=Math.floor(sc)+cn*5;if(tot>hs){hs=tot;localStorage.setItem('kolokoHS',hs);hsE.textContent=hs}tt.textContent="ОЮН БҮТТҮ!";sb.innerHTML=`Жалпы упай: <b>${tot}</b><br>Монеталар: <b>${cn}</b>`;btn.textContent="КАЙРА ОЙНОО";ov.style.display='flex'}
+function loop(){
+    if(!run)return;
+    const c1=sc<45?'#0f172a':(sc<100?'#1e1b4b':'#27172a'),c2=sc<45?'#1e293b':(sc<100?'#312e81':'#4c1d95'),gr=ctx.createLinearGradient(0,0,0,H);
+    gr.addColorStop(0,c1);gr.addColorStop(1,c2);ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    let baseSpd=Math.min(10.5,5.5+sc*.02);
+    if(turbo>0){turbo--;spd=baseSpd*1.65;tbTag.style.display='block';pts(p.x,p.y+16,'#f97316',2)}else{spd=baseSpd;tbTag.style.display='none'}
+    if(mag>0){mag--;mgTag.style.display='block'}else{mgTag.style.display='none'}
+    sc+=spd*.02;scE.textContent=Math.floor(sc)+cn*5;p.vy+=.65;p.y+=p.vy;
+    for(let i=pl.length-1;i>=0;i--){
+        let o=pl[i];o.x-=spd;
+        if(o.tp===1){o.a+=.04;o.y=o.by+Math.sin(o.a)*45}
+        if(o.fall)o.y+=4.5;
+        if(p.vy>=0&&p.x+p.w>o.x+4&&p.x<o.x+o.w-4&&p.y+p.h>=o.y&&p.y+p.h<=o.y+o.h+p.vy){p.y=o.y-p.h;p.vy=0;p.jm=0;if(o.tp===2)o.fall=true}
+        ctx.fillStyle=o.tp===1?'#a855f7':(o.tp===2?'#d97706':'#334155');rr(o.x,o.y,o.w,o.h,6);
+        ctx.fillStyle=o.tp===1?'#e879f9':(o.tp===2?'#fbbf24':'#38bdf8');ctx.fillRect(o.x,o.y,o.w,4);
+        if(o.x+o.w<-50||o.y>H+50){pl.splice(i,1);gen()}
+    }
+    for(let i=co.length-1;i>=0;i--){
+        let o=co[i];o.x-=spd;
+        if(o.ref&&(o.ref.tp===1||o.ref.fall))o.y=o.ref.y-35;
+        if(mag>0&&Math.hypot((p.x+16)-o.x,(p.y+16)-o.y)<220){o.x+=((p.x+16)-o.x)*.18;o.y+=((p.y+16)-o.y)*.18}
+        if(!o.ok&&Math.hypot((p.x+16)-o.x,(p.y+16)-o.y)<16+o.r){o.ok=true;cn++;cnE.textContent=cn;snd('c');pts(o.x,o.y,'#facc15',8)}
+        if(!o.ok){ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,6.28);ctx.fill();ctx.strokeStyle='#fef08a';ctx.lineWidth=2;ctx.stroke()}
+        if(o.x<-30||o.ok)co.splice(i,1)
+    }
+    for(let i=pw.length-1;i>=0;i--){
+        let o=pw[i];o.x-=spd;
+        if(p.x+p.w>o.x&&p.x<o.x+o.w&&p.y+p.h>o.y&&p.y<o.y+o.h){
+            if(o.kind==='t'){turbo=240;pts(o.x+12,o.y+12,'#f97316',15)}else{mag=360;pts(o.x+12,o.y+12,'#ec4899',15)}
+            snd('b');pw.splice(i,1);continue
+        }
+        ctx.fillStyle=o.kind==='t'?'#f97316':'#ec4899';rr(o.x,o.y,o.w,o.h,6);
+        ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText(o.kind==='t'?'⚡':'🧲',o.x+4,o.y+17);
+        if(o.x<-30)pw.splice(i,1)
+    }
+    for(let i=sp.length-1;i>=0;i--){
+        let o=sp[i];o.x-=spd;
+        if(turbo===0&&p.x+p.w-6>o.x&&p.x+6<o.x+o.w&&p.y+p.h-4>o.y&&p.y<o.y+o.h){over();return}
+        ctx.fillStyle='#ef4444';ctx.beginPath();ctx.moveTo(o.x,o.y+o.h);ctx.lineTo(o.x+o.w/2,o.y);ctx.lineTo(o.x+o.w,o.y+o.h);ctx.fill();
+        if(o.x+o.w<-30)sp.splice(i,1)
+    }
+    for(let i=sr.length-1;i>=0;i--){
+        let o=sr[i];o.x-=spd;
+        if(p.vy>=0&&p.x+p.w>o.x&&p.x<o.x+o.w&&p.y+p.h>=o.y&&p.y+p.h<=o.y+o.h+15){p.vy=-18.5;p.jm=1;snd('s');pts(o.x+12,o.y,'#22c55e',12)}
+        ctx.fillStyle='#22c55e';ctx.fillRect(o.x,o.y,o.w,o.h);
+        if(o.x+o.w<-30)sr.splice(i,1)
+    }
+    ctx.fillStyle='#dc2626';ctx.fillRect(0,H-12,W,12);
+    ctx.fillStyle=turbo>0?'#f97316':'#38bdf8';rr(p.x,p.y,p.w,p.h,8);
+    ctx.fillStyle='#0f172a';ctx.fillRect(p.x+20,p.y+8,6,6);
+    for(let i=pt.length-1;i>=0;i--){let o=pt[i];o.x+=o.vx;o.y+=o.vy;o.l-=.04;ctx.globalAlpha=Math.max(0,o.l);ctx.fillStyle=o.cl;ctx.fillRect(o.x,o.y,4,4);ctx.globalAlpha=1;if(o.l<=0)pt.splice(i,1)}
+    if(p.y>H-15){over();return}
+    requestAnimationFrame(loop)
+}
 </script>
 </body>
 </html>
-
