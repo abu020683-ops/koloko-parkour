@@ -3,23 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KOLOKO Parkour 4.0</title>
+<title>KOLOKO Parkour 5.0</title>
 <script src="https://telegram.org"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none}
-  body{overflow:hidden;background:#0f172a;font-family:sans-serif;touch-action:manipulation}
+  body{overflow:hidden;background:#0f172a;font-family:sans-serif;touch-action:manipulation;color:#fff}
   canvas{display:block;width:100vw;height:100vh}
-  #ui{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;color:#fff;font-size:16px;font-weight:bold;pointer-events:none;z-index:10}
-  .b{background:rgba(15,23,42,.8);padding:7px 12px;border-radius:12px;border:1px solid rgba(56,189,248,.4);display:flex;align-items:center;gap:6px}
-  #st{position:absolute;top:58px;left:15px;display:flex;gap:8px;pointer-events:none;z-index:10}
-  .tag{background:rgba(16,185,129,.9);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:bold;display:none}
-  #ov{position:absolute;inset:0;background:rgba(15,23,42,.92);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;z-index:20;text-align:center;padding:20px}
-  h1{font-size:32px;color:#38bdf8;margin-bottom:10px;text-shadow:0 0 15px rgba(56,189,248,.5)}
-  p{font-size:14px;color:#cbd5e1;margin-bottom:20px;max-width:320px;line-height:1.5}
-  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px;max-width:340px;font-size:12px}
-  .leg-item{background:rgba(30,41,59,.9);padding:5px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.2)}
-  button{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;padding:14px 40px;font-size:20px;font-weight:bold;border-radius:30px;cursor:pointer;box-shadow:0 4px 15px rgba(56,189,248,.4)}
+  #ui{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:bold;pointer-events:none;z-index:10}
+  .b{background:rgba(15,23,42,.85);padding:6px 11px;border-radius:11px;border:1px solid rgba(56,189,248,.4);display:flex;align-items:center;gap:5px}
+  #sndBtn{pointer-events:auto;cursor:pointer;font-size:16px}
+  #st{position:absolute;top:52px;left:12px;display:flex;gap:6px;pointer-events:none;z-index:10}
+  .tag{padding:4px 9px;border-radius:8px;font-size:12px;font-weight:bold;display:none}
+  .screen{position:absolute;inset:0;background:rgba(15,23,42,.95);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:20;text-align:center;padding:18px;overflow-y:auto}
+  h1{font-size:28px;color:#38bdf8;margin-bottom:8px;text-shadow:0 0 15px rgba(56,189,248,.5)}
+  p{font-size:13px;color:#cbd5e1;margin-bottom:16px;max-width:320px;line-height:1.4}
+  .btn-row{display:flex;gap:10px;margin-top:8px}
+  button{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;padding:12px 26px;font-size:16px;font-weight:bold;border-radius:25px;cursor:pointer;box-shadow:0 4px 15px rgba(56,189,248,.4)}
   button:active{transform:scale(.96)}
+  .btn-shop{background:linear-gradient(135deg,#d97706,#facc15);color:#0f172a}
+  #shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:350px;margin-bottom:14px}
+  .skin-card{background:#1e293b;border:2px solid #334155;border-radius:12px;padding:10px;text-align:center;cursor:pointer}
+  .skin-card.active{border-color:#38bdf8;background:#0f172a}
+  .skin-box{width:28px;height:28px;margin:0 auto 6px;border-radius:6px}
+  .skin-name{font-size:13px;font-weight:bold}
+  .skin-price{font-size:11px;color:#facc15;font-weight:bold;margin-top:3px}
 </style>
 </head>
 <body>
@@ -27,83 +34,185 @@
   <div class="b">🏃 <span id="sc">0</span> м</div>
   <div class="b" style="border-color:rgba(250,204,21,.5);color:#facc15">🪙 <span id="cn">0</span></div>
   <div class="b">🏆 <span id="hi">0</span></div>
+  <div class="b" id="sndBtn">🔊</div>
 </div>
 <div id="st">
-  <div id="turboTag" class="tag">⚡ ТУРБО!</div>
+  <div id="turboTag" class="tag" style="background:#10b981">⚡ ТУРБО!</div>
+  <div id="magTag" class="tag" style="background:#f59e0b">🧲 МАГНИТ!</div>
+  <div id="shieldTag" class="tag" style="background:#3b82f6">🛡️ КАЛКАН!</div>
 </div>
-<div id="ov">
-  <h1 id="title">KOLOKO PARKOUR 4.0</h1>
-  <p id="desc">Экранды басып секир (абада 2-жолу секирсе болот). Монета чогулт жана кулап кетпе!</p>
-  <div class="legend">
-    <div class="leg-item" style="color:#38bdf8">🟦 Жөнөкөй</div>
-    <div class="leg-item" style="color:#facc15">🟨 Кыймылдуу</div>
-    <div class="leg-item" style="color:#f87171">🟥 Сынма (тез секир!)</div>
-    <div class="leg-item" style="color:#4ade80">⚡ Ускоритель</div>
-    <div class="leg-item" style="color:#c084fc">🟣 Бийик батут</div>
+
+<div id="ov" class="screen">
+  <h1 id="title">KOLOKO PARKOUR 5.0</h1>
+  <p id="desc">Экранды басып секир (абада 2-жолу секирсе болот). Музыканын коштоосунда тикендерден качып, скиндерди ач!</p>
+  <div class="btn-row">
+    <button id="btn">ОЙНОО</button>
+    <button id="openShopBtn" class="btn-shop">🎭 СКИНДЕР</button>
   </div>
-  <button id="btn">ОЙНОО</button>
 </div>
+
+<div id="shopScreen" class="screen" style="display:none">
+  <h1 style="color:#facc15;font-size:24px">🎭 КААРМАНДАР ДҮКӨНҮ</h1>
+  <p>Баланс: <b style="color:#facc15">🪙 <span id="shopCoins">0</span></b></p>
+  <div id="shopGrid"></div>
+  <button id="closeShopBtn">АРТКА</button>
+</div>
+
 <canvas id="c"></canvas>
 
 <script>
 const tg = window.Telegram?.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
+let soundOn = true, audioCtx = null, bgmInterval = null, beatStep = 0;
+const MELODY = [220, 261.6, 329.6, 261.6, 196, 246.9, 293.7, 329.6];
+
+function playTone(freq, type, duration, vol = 0.1) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function startMusic() {
+  stopMusic();
+  bgmInterval = setInterval(() => {
+    if (!playing || !soundOn) return;
+    const note = MELODY[beatStep % MELODY.length];
+    playTone(note, 'triangle', 0.18, 0.045);
+    if (beatStep % 2 === 0) playTone(65, 'sine', 0.15, 0.08);
+    beatStep++;
+  }, 240);
+}
+
+function stopMusic() {
+  if (bgmInterval) { clearInterval(bgmInterval); bgmInterval = null; }
+}
+
+document.getElementById('sndBtn').onclick = function() {
+  soundOn = !soundOn;
+  this.textContent = soundOn ? '🔊' : '🔇';
+  if (soundOn && playing) startMusic();
+  else stopMusic();
+};
+
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize);
+resize();
+
+const SKINS = [
+  { id: 0, name: 'Кибер-Көк', color: '#38bdf8', eye: '#0f172a', price: 0 },
+  { id: 1, name: 'Алтын Ниндзя', color: '#facc15', eye: '#991b1b', price: 50 },
+  { id: 2, name: 'Оттуу Демон', color: '#f43f5e', eye: '#fef08a', price: 120 },
+  { id: 3, name: 'Неон-Хакер', color: '#4ade80', eye: '#064e3b', price: 250 },
+  { id: 4, name: 'Көлөкө Робот', color: '#a855f7', eye: '#ffffff', price: 450 },
+  { id: 5, name: 'Абсолют Титан', color: '#f97316', eye: '#38bdf8', price: 800 }
+];
+
+let highScore = Number(localStorage.getItem('koloko_hi') || 0);
+let totalCoins = Number(localStorage.getItem('koloko_coins') || 0);
+let ownedSkins = JSON.parse(localStorage.getItem('koloko_skins') || '[0]');
+let selectedSkin = Number(localStorage.getItem('koloko_sel_skin') || 0);
+
 const scEl = document.getElementById('sc');
 const cnEl = document.getElementById('cn');
 const hiEl = document.getElementById('hi');
 const ov = document.getElementById('ov');
-const btn = document.getElementById('btn');
-const titleEl = document.getElementById('title');
-const descEl = document.getElementById('desc');
-const turboTag = document.getElementById('turboTag');
+const shopScreen = document.getElementById('shopScreen');
 
-let W, H;
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
+function updateUI() {
+  hiEl.textContent = highScore;
+  cnEl.textContent = totalCoins;
+  document.getElementById('shopCoins').textContent = totalCoins;
 }
-window.addEventListener('resize', resize);
-resize();
+updateUI();
+function renderShop() {
+  const grid = document.getElementById('shopGrid');
+  grid.innerHTML = '';
+  SKINS.forEach(s => {
+    const owned = ownedSkins.includes(s.id);
+    const active = selectedSkin === s.id;
+    const card = document.createElement('div');
+    card.className = 'skin-card' + (active ? ' active' : '');
+    card.innerHTML = `
+      <div class="skin-box" style="background:${s.color};box-shadow:0 0 10px ${s.color}"></div>
+      <div class="skin-name">${s.name}</div>
+      <div class="skin-price">${active ? '✅ ТАНДАЛГАН' : (owned ? 'ТАНДОО' : '🪙 ' + s.price)}</div>
+    `;
+    card.onclick = () => {
+      if (owned) {
+        selectedSkin = s.id;
+        localStorage.setItem('koloko_sel_skin', selectedSkin);
+        playTone(550, 'sine', 0.15);
+      } else if (totalCoins >= s.price) {
+        totalCoins -= s.price;
+        ownedSkins.push(s.id);
+        selectedSkin = s.id;
+        localStorage.setItem('koloko_coins', totalCoins);
+        localStorage.setItem('koloko_skins', JSON.stringify(ownedSkins));
+        localStorage.setItem('koloko_sel_skin', selectedSkin);
+        playTone(850, 'triangle', 0.3);
+        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      } else {
+        playTone(150, 'sawtooth', 0.2);
+        return;
+      }
+      updateUI();
+      renderShop();
+    };
+    grid.appendChild(card);
+  });
+}
 
-let highScore = Number(localStorage.getItem('koloko_hi') || 0);
-let totalCoins = Number(localStorage.getItem('koloko_coins') || 0);
-hiEl.textContent = highScore;
-cnEl.textContent = totalCoins;
+document.getElementById('openShopBtn').onclick = () => {
+  ov.style.display = 'none';
+  shopScreen.style.display = 'flex';
+  updateUI();
+  renderShop();
+};
+document.getElementById('closeShopBtn').onclick = () => {
+  shopScreen.style.display = 'none';
+  ov.style.display = 'flex';
+};
 
 let playing = false;
-let player, platforms, coins, items, particles, speed, distance, turboTimer, frame;
+let player, platforms, coins, items, spikes, particles, speed, distance, turboTimer, magTimer, hasShield, frame;
 
 function init() {
+  const skin = SKINS[selectedSkin];
   speed = 5.5;
   distance = 0;
   turboTimer = 0;
+  magTimer = 0;
+  hasShield = false;
   frame = 0;
   player = {
-    x: 90,
-    y: H * 0.4,
-    w: 32,
-    h: 32,
-    vy: 0,
-    jumps: 0,
-    maxJumps: 2,
-    trail: []
+    x: 85, y: H * 0.4, w: 32, h: 32, vy: 0,
+    jumps: 0, maxJumps: 2, color: skin.color, eye: skin.eye, trail: []
   };
   platforms = [];
   coins = [];
   items = [];
+  spikes = [];
   particles = [];
 
-  platforms.push({ x: 30, y: H * 0.65, w: 320, h: 20, type: 'normal', baseY: H * 0.65, phase: 0, falling: false, timer: 0 });
+  platforms.push({ x: 30, y: H * 0.65, w: 340, h: 20, type: 'normal', baseY: H * 0.65, phase: 0, falling: false, timer: 0 });
   for (let i = 0; i < 7; i++) spawnPlatform();
 }
 
 function spawnPlatform() {
   const last = platforms[platforms.length - 1];
   const gap = 85 + Math.random() * 75;
-  const w = 95 + Math.random() * 90;
+  const w = 105 + Math.random() * 95;
   let y = last.baseY + (Math.random() * 160 - 85);
   y = Math.max(H * 0.28, Math.min(H * 0.82, y));
 
@@ -111,50 +220,32 @@ function spawnPlatform() {
   let type = 'normal';
   if (distance > 30) {
     if (r < 0.22) type = 'moving';
-    else if (r < 0.42) type = 'fragile';
+    else if (r < 0.40) type = 'fragile';
   }
 
-  const p = {
-    x: last.x + last.w + gap,
-    y: y,
-    baseY: y,
-    w: w,
-    h: 18,
-    type: type,
-    phase: Math.random() * Math.PI * 2,
-    falling: false,
-    timer: 0
-  };
+  const p = { x: last.x + last.w + gap, y, baseY: y, w, h: 18, type, phase: Math.random() * 6.28, falling: false, timer: 0 };
   platforms.push(p);
 
-  if (Math.random() < 0.75) {
+  if (Math.random() < 0.78) {
     const count = Math.floor(Math.random() * 3) + 1;
     for (let i = 0; i < count; i++) {
-      coins.push({
-        x: p.x + (p.w / (count + 1)) * (i + 1),
-        y: p.y - 32,
-        r: 10
-      });
+      coins.push({ x: p.x + (p.w / (count + 1)) * (i + 1), y: p.y - 32, r: 10 });
     }
   }
 
-  const itemRand = Math.random();
-  if (itemRand < 0.16) {
-    items.push({ x: p.x + p.w * 0.5 - 14, y: p.y - 12, w: 28, h: 12, type: 'turbo' });
-  } else if (itemRand < 0.30) {
-    items.push({ x: p.x + p.w * 0.5 - 14, y: p.y - 12, w: 28, h: 12, type: 'bounce' });
+  const ir = Math.random();
+  if (ir < 0.14) items.push({ x: p.x + p.w * 0.5 - 12, y: p.y - 14, w: 24, h: 14, type: 'turbo' });
+  else if (ir < 0.25) items.push({ x: p.x + p.w * 0.5 - 12, y: p.y - 14, w: 24, h: 14, type: 'bounce' });
+  else if (ir < 0.34) items.push({ x: p.x + p.w * 0.5 - 12, y: p.y - 14, w: 24, h: 14, type: 'magnet' });
+  else if (ir < 0.42) items.push({ x: p.x + p.w * 0.5 - 12, y: p.y - 14, w: 24, h: 14, type: 'shield' });
+  else if (distance > 60 && type === 'normal' && w > 130 && Math.random() < 0.35) {
+    spikes.push({ x: p.x + p.w * 0.5 - 10, y: p.y - 14, w: 20, h: 14 });
   }
 }
 
 function addParticles(x, y, color, count = 10) {
   for (let i = 0; i < count; i++) {
-    particles.push({
-      x, y,
-      vx: (Math.random() - 0.5) * 7,
-      vy: (Math.random() - 0.5) * 7,
-      life: 25,
-      color
-    });
+    particles.push({ x, y, vx: (Math.random() - 0.5) * 7, vy: (Math.random() - 0.5) * 7, life: 24, color });
   }
 }
 
@@ -163,24 +254,44 @@ function jump() {
   if (player.jumps < player.maxJumps) {
     player.vy = player.jumps === 0 ? -12.5 : -11;
     player.jumps++;
-    addParticles(player.x + player.w / 2, player.y + player.h, '#38bdf8', 8);
+    playTone(player.jumps === 1 ? 340 : 480, 'sine', 0.12);
+    addParticles(player.x + player.w / 2, player.y + player.h, player.color, 8);
     if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   }
 }
 
 window.addEventListener('pointerdown', (e) => {
-  if (e.target.tagName !== 'BUTTON') jump();
+  if (e.target.tagName !== 'BUTTON' && e.target.id !== 'sndBtn') jump();
 });
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Space' || e.code === 'ArrowUp') jump();
 });
 
-btn.addEventListener('click', () => {
+document.getElementById('btn').onclick = () => {
   ov.style.display = 'none';
   init();
   playing = true;
+  playTone(440, 'triangle', 0.2);
+  startMusic();
   loop();
-});
+};
+
+function gameOver() {
+  playing = false;
+  stopMusic();
+  playTone(120, 'sawtooth', 0.45, 0.2);
+  const finalDist = Math.floor(distance);
+  if (finalDist > highScore) {
+    highScore = finalDist;
+    localStorage.setItem('koloko_hi', highScore);
+  }
+  updateUI();
+  document.getElementById('title').textContent = 'ОЮН БҮТТҮ!';
+  document.getElementById('desc').innerHTML = `Аралык: <b>${finalDist} м</b> &nbsp;|&nbsp; Монета: <b>${totalCoins} 🪙</b>`;
+  document.getElementById('btn').textContent = 'КАЙРА ОЙНОО';
+  ov.style.display = 'flex';
+  if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+}
 
 function update() {
   frame++;
@@ -190,12 +301,16 @@ function update() {
     turboTimer--;
     currentSpeed = speed * 1.9;
     player.vy = 0;
-    turboTag.style.display = 'block';
+    document.getElementById('turboTag').style.display = 'block';
     if (frame % 2 === 0) addParticles(player.x, player.y + player.h / 2, '#4ade80', 2);
   } else {
-    turboTag.style.display = 'none';
+    document.getElementById('turboTag').style.display = 'none';
     player.vy += 0.62;
   }
+
+  document.getElementById('magTag').style.display = magTimer > 0 ? 'block' : 'none';
+  if (magTimer > 0) magTimer--;
+  document.getElementById('shieldTag').style.display = hasShield ? 'block' : 'none';
 
   player.y += player.vy;
   distance += currentSpeed * 0.05;
@@ -208,55 +323,56 @@ function update() {
   for (let i = platforms.length - 1; i >= 0; i--) {
     const p = platforms[i];
     p.x -= currentSpeed;
+    if (p.type === 'moving') p.y = p.baseY + Math.sin(frame * 0.05 + p.phase) * 38;
+    if (p.type === 'fragile' && p.falling) { p.timer++; if (p.timer > 18) p.y += 7; }
 
-    if (p.type === 'moving') {
-      p.y = p.baseY + Math.sin(frame * 0.05 + p.phase) * 38;
-    }
-    if (p.type === 'fragile' && p.falling) {
-      p.timer++;
-      if (p.timer > 18) p.y += 7;
-    }
-
-    if (
-      player.vy >= 0 &&
-      player.x + player.w > p.x + 4 &&
-      player.x < p.x + p.w - 4 &&
-      player.y + player.h >= p.y &&
-      player.y + player.h <= p.y + p.h + player.vy + 4
-    ) {
+    if (player.vy >= 0 && player.x + player.w > p.x + 4 && player.x < p.x + p.w - 4 &&
+        player.y + player.h >= p.y && player.y + player.h <= p.y + p.h + player.vy + 4) {
       player.y = p.y - player.h;
       player.vy = 0;
       player.jumps = 0;
       if (p.type === 'fragile') p.falling = true;
     }
-
     if (p.x + p.w < -100) platforms.splice(i, 1);
   }
 
   while (platforms.length < 8) spawnPlatform();
 
+  for (let i = spikes.length - 1; i >= 0; i--) {
+    const s = spikes[i];
+    s.x -= currentSpeed;
+    if (player.x + player.w > s.x + 4 && player.x < s.x + s.w - 4 &&
+        player.y + player.h > s.y + 4 && player.y < s.y + s.h) {
+      if (turboTimer > 0) {
+        addParticles(s.x, s.y, '#ef4444', 15);
+        spikes.splice(i, 1);
+        continue;
+      } else if (hasShield) {
+        hasShield = false;
+        playTone(280, 'sawtooth', 0.25);
+        addParticles(s.x, s.y, '#38bdf8', 18);
+        spikes.splice(i, 1);
+        continue;
+      } else {
+        gameOver();
+        return;
+      }
+    }
+    if (s.x + s.w < -50) spikes.splice(i, 1);
+  }
+
   for (let i = items.length - 1; i >= 0; i--) {
     const it = items[i];
     it.x -= currentSpeed;
-    const host = platforms.find(p => it.x + it.w >= p.x && it.x <= p.x + p.w && Math.abs((p.baseY - 12) - it.y) < 60);
-    if (host && host.type === 'moving') it.y = host.y - 12;
+    const host = platforms.find(p => it.x + it.w >= p.x && it.x <= p.x + p.w && Math.abs((p.baseY - 14) - it.y) < 60);
+    if (host && host.type === 'moving') it.y = host.y - 14;
 
-    if (
-      player.x + player.w > it.x &&
-      player.x < it.x + it.w &&
-      player.y + player.h > it.y - 6 &&
-      player.y < it.y + it.h
-    ) {
-      if (it.type === 'turbo') {
-        turboTimer = 85;
-        addParticles(it.x, it.y, '#4ade80', 18);
-        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-      } else if (it.type === 'bounce') {
-        player.vy = -19.5;
-        player.jumps = 1;
-        addParticles(it.x, it.y, '#c084fc', 18);
-        if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('heavy');
-      }
+    if (player.x + player.w > it.x && player.x < it.x + it.w && player.y + player.h > it.y - 6 && player.y < it.y + it.h) {
+      if (it.type === 'turbo') { turboTimer = 90; playTone(620, 'sawtooth', 0.3); }
+      else if (it.type === 'bounce') { player.vy = -19.5; player.jumps = 1; playTone(520, 'triangle', 0.25); }
+      else if (it.type === 'magnet') { magTimer = 280; playTone(480, 'sine', 0.25); }
+      else if (it.type === 'shield') { hasShield = true; playTone(680, 'triangle', 0.25); }
+      addParticles(it.x, it.y, '#4ade80', 15);
       items.splice(i, 1);
       continue;
     }
@@ -266,14 +382,16 @@ function update() {
   for (let i = coins.length - 1; i >= 0; i--) {
     const c = coins[i];
     c.x -= currentSpeed;
-    const dx = (player.x + player.w / 2) - c.x;
-    const dy = (player.y + player.h / 2) - c.y;
-    if (Math.hypot(dx, dy) < player.w / 2 + c.r + 6) {
+    if (magTimer > 0) {
+      c.x += (player.x + player.w / 2 - c.x) * 0.14;
+      c.y += (player.y + player.h / 2 - c.y) * 0.14;
+    }
+    if (Math.hypot((player.x + player.w / 2) - c.x, (player.y + player.h / 2) - c.y) < player.w / 2 + c.r + 8) {
       totalCoins++;
-      cnEl.textContent = totalCoins;
       localStorage.setItem('koloko_coins', totalCoins);
-      addParticles(c.x, c.y, '#facc15', 10);
-      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+      updateUI();
+      playTone(880, 'sine', 0.1);
+      addParticles(c.x, c.y, '#facc15', 8);
       coins.splice(i, 1);
       continue;
     }
@@ -282,58 +400,335 @@ function update() {
 
   for (let i = particles.length - 1; i >= 0; i--) {
     const pt = particles[i];
-    pt.x += pt.vx;
-    pt.y += pt.vy;
-    pt.life--;
+    pt.x += pt.vx; pt.y += pt.vy; pt.life--;
     if (pt.life <= 0) particles.splice(i, 1);
   }
 
-  if (player.y > H + 50) {
-    playing = false;
-    const finalDist = Math.floor(distance);
-    if (finalDist > highScore) {
-      highScore = finalDist;
-      localStorage.setItem('koloko_hi', highScore);
-      hiEl.textContent = highScore;
-    }
-    titleEl.textContent = 'ОЮН БҮТТҮ!';
-    descEl.innerHTML = `Аралык: <b>${finalDist} м</b> &nbsp;|&nbsp; Жалпы монета: <b>${totalCoins} 🪙</b>`;
-    btn.textContent = 'КАЙРА ОЙНОО';
-    ov.style.display = 'flex';
-    if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
-  }
+  if (player.y > H + 50) gameOver();
 }
 
 function draw() {
   ctx.fillStyle = '#0f172a';
   ctx.fillRect(0, 0, W, H);
+
   ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
   ctx.lineWidth = 1;
   const offset = (distance * 15) % 50;
-  for (let x = -offset; x < W; x += 50) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-  }
-  for (let y = 0; y < H; y += 50) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-  }
+  for (let x = -offset; x < W; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
   for (const p of platforms) {
     if (p.type === 'normal') ctx.fillStyle = '#38bdf8';
     else if (p.type === 'moving') ctx.fillStyle = '#facc15';
     else if (p.type === 'fragile') ctx.fillStyle = p.falling ? '#ef4444' : '#f87171';
+    ctx.beginPath();
+function renderShop() {
+  const grid = document.getElementById('shopGrid');
+  grid.innerHTML = '';
+  SKINS.forEach(s => {
+    const owned = ownedSkins.includes(s.id);
+    const active = selectedSkin === s.id;
+    const card = document.createElement('div');
+    card.className = 'skin-card' + (active ? ' active' : '');
+    card.innerHTML = `
+      <div class="skin-box" style="background:${s.color};box-shadow:0 0 10px ${s.color}"></div>
+      <div class="skin-name">${s.name}</div>
+      <div class="skin-price">${active ? '✅ ТАНДАЛГАН' : (owned ? 'ТАНДОО' : '🪙 ' + s.price)}</div>
+    `;
+    card.onclick = () => {
+      if (owned) {
+        selectedSkin = s.id;
+        localStorage.setItem('koloko_sel_skin', selectedSkin);
+        playTone(550, 'sine', 0.15);
+      } else if (totalCoins >= s.price) {
+        totalCoins -= s.price;
+        ownedSkins.push(s.id);
+        selectedSkin = s.id;
+        localStorage.setItem('koloko_coins', totalCoins);
+        localStorage.setItem('koloko_skins', JSON.stringify(ownedSkins));
+        localStorage.setItem('koloko_sel_skin', selectedSkin);
+        playTone(850, 'triangle', 0.3);
+        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      } else {
+        playTone(150, 'sawtooth', 0.2);
+        return;
+      }
+      updateUI();
+      renderShop();
+    };
+    grid.appendChild(card);
+  });
+}
 
+document.getElementById('openShopBtn').onclick = () => {
+  ov.style.display = 'none';
+  shopScreen.style.display = 'flex';
+  updateUI();
+  renderShop();
+};
+document.getElementById('closeShopBtn').onclick = () => {
+  shopScreen.style.display = 'none';
+  ov.style.display = 'flex';
+};
+
+let playing = false;
+let player, platforms, coins, items, spikes, particles, speed, distance, turboTimer, magTimer, hasShield, frame;
+
+function init() {
+  const skin = SKINS[selectedSkin];
+  speed = 5.5;
+  distance = 0;
+  turboTimer = 0;
+  magTimer = 0;
+  hasShield = false;
+  frame = 0;
+  player = {
+    x: 85, y: H * 0.4, w: 32, h: 32, vy: 0,
+    jumps: 0, maxJumps: 2, color: skin.color, eye: skin.eye, trail: []
+  };
+  platforms = [];
+  coins = [];
+  items = [];
+  spikes = [];
+  particles = [];
+
+  platforms.push({ x: 30, y: H * 0.65, w: 340, h: 20, type: 'normal', baseY: H * 0.65, phase: 0, falling: false, timer: 0 });
+  for (let i = 0; i < 7; i++) spawnPlatform();
+}
+
+function spawnPlatform() {
+  const last = platforms[platforms.length - 1];
+  const gap = 85 + Math.random() * 75;
+  const w = 105 + Math.random() * 95;
+  let y = last.baseY + (Math.random() * 160 - 85);
+  y = Math.max(H * 0.28, Math.min(H * 0.82, y));
+
+  const r = Math.random();
+  let type = 'normal';
+  if (distance > 30) {
+    if (r < 0.22) type = 'moving';
+    else if (r < 0.40) type = 'fragile';
+  }
+
+  const p = { x: last.x + last.w + gap, y, baseY: y, w, h: 18, type, phase: Math.random() * 6.28, falling: false, timer: 0 };
+  platforms.push(p);
+
+  if (Math.random() < 0.78) {
+    const count = Math.floor(Math.random() * 3) + 1;
+    for (let i = 0; i < count; i++) {
+      coins.push({ x: p.x + (p.w / (count + 1)) * (i + 1), y: p.y - 32, r: 10 });
+    }
+  }
+
+  const ir = Math.random();
+  if (ir < 0.14) items.push({ x: p.x + p.w * 0.5 - 12, y: p.y - 14, w: 24, h: 14, type: 'turbo' });
+  else if (ir < 0.25) items.push({ x: p.x + p.w * 0.5 - 12, y: p.y - 14, w: 24, h: 14, type: 'bounce' });
+  else if (ir < 0.34) items.push({ x: p.x + p.w * 0.5 - 12, y: p.y - 14, w: 24, h: 14, type: 'magnet' });
+  else if (ir < 0.42) items.push({ x: p.x + p.w * 0.5 - 12, y: p.y - 14, w: 24, h: 14, type: 'shield' });
+  else if (distance > 60 && type === 'normal' && w > 130 && Math.random() < 0.35) {
+    spikes.push({ x: p.x + p.w * 0.5 - 10, y: p.y - 14, w: 20, h: 14 });
+  }
+}
+
+function addParticles(x, y, color, count = 10) {
+  for (let i = 0; i < count; i++) {
+    particles.push({ x, y, vx: (Math.random() - 0.5) * 7, vy: (Math.random() - 0.5) * 7, life: 24, color });
+  }
+}
+
+function jump() {
+  if (!playing) return;
+  if (player.jumps < player.maxJumps) {
+    player.vy = player.jumps === 0 ? -12.5 : -11;
+    player.jumps++;
+    playTone(player.jumps === 1 ? 340 : 480, 'sine', 0.12);
+    addParticles(player.x + player.w / 2, player.y + player.h, player.color, 8);
+    if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+  }
+}
+
+window.addEventListener('pointerdown', (e) => {
+  if (e.target.tagName !== 'BUTTON' && e.target.id !== 'sndBtn') jump();
+});
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') jump();
+});
+
+document.getElementById('btn').onclick = () => {
+  ov.style.display = 'none';
+  init();
+  playing = true;
+  playTone(440, 'triangle', 0.2);
+  startMusic();
+  loop();
+};
+
+function gameOver() {
+  playing = false;
+  stopMusic();
+  playTone(120, 'sawtooth', 0.45, 0.2);
+  const finalDist = Math.floor(distance);
+  if (finalDist > highScore) {
+    highScore = finalDist;
+    localStorage.setItem('koloko_hi', highScore);
+  }
+  updateUI();
+  document.getElementById('title').textContent = 'ОЮН БҮТТҮ!';
+  document.getElementById('desc').innerHTML = `Аралык: <b>${finalDist} м</b> &nbsp;|&nbsp; Монета: <b>${totalCoins} 🪙</b>`;
+  document.getElementById('btn').textContent = 'КАЙРА ОЙНОО';
+  ov.style.display = 'flex';
+  if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+}
+
+function update() {
+  frame++;
+  let currentSpeed = speed;
+
+  if (turboTimer > 0) {
+    turboTimer--;
+    currentSpeed = speed * 1.9;
+    player.vy = 0;
+    document.getElementById('turboTag').style.display = 'block';
+    if (frame % 2 === 0) addParticles(player.x, player.y + player.h / 2, '#4ade80', 2);
+  } else {
+    document.getElementById('turboTag').style.display = 'none';
+    player.vy += 0.62;
+  }
+
+  document.getElementById('magTag').style.display = magTimer > 0 ? 'block' : 'none';
+  if (magTimer > 0) magTimer--;
+  document.getElementById('shieldTag').style.display = hasShield ? 'block' : 'none';
+
+  player.y += player.vy;
+  distance += currentSpeed * 0.05;
+  speed = Math.min(11.5, 5.5 + distance * 0.004);
+  scEl.textContent = Math.floor(distance);
+
+  player.trail.push({ x: player.x, y: player.y });
+  if (player.trail.length > 8) player.trail.shift();
+
+  for (let i = platforms.length - 1; i >= 0; i--) {
+    const p = platforms[i];
+    p.x -= currentSpeed;
+    if (p.type === 'moving') p.y = p.baseY + Math.sin(frame * 0.05 + p.phase) * 38;
+    if (p.type === 'fragile' && p.falling) { p.timer++; if (p.timer > 18) p.y += 7; }
+
+    if (player.vy >= 0 && player.x + player.w > p.x + 4 && player.x < p.x + p.w - 4 &&
+        player.y + player.h >= p.y && player.y + player.h <= p.y + p.h + player.vy + 4) {
+      player.y = p.y - player.h;
+      player.vy = 0;
+      player.jumps = 0;
+      if (p.type === 'fragile') p.falling = true;
+    }
+    if (p.x + p.w < -100) platforms.splice(i, 1);
+  }
+
+  while (platforms.length < 8) spawnPlatform();
+
+  for (let i = spikes.length - 1; i >= 0; i--) {
+    const s = spikes[i];
+    s.x -= currentSpeed;
+    if (player.x + player.w > s.x + 4 && player.x < s.x + s.w - 4 &&
+        player.y + player.h > s.y + 4 && player.y < s.y + s.h) {
+      if (turboTimer > 0) {
+        addParticles(s.x, s.y, '#ef4444', 15);
+        spikes.splice(i, 1);
+        continue;
+      } else if (hasShield) {
+        hasShield = false;
+        playTone(280, 'sawtooth', 0.25);
+        addParticles(s.x, s.y, '#38bdf8', 18);
+        spikes.splice(i, 1);
+        continue;
+      } else {
+        gameOver();
+        return;
+      }
+    }
+    if (s.x + s.w < -50) spikes.splice(i, 1);
+  }
+
+  for (let i = items.length - 1; i >= 0; i--) {
+    const it = items[i];
+    it.x -= currentSpeed;
+    const host = platforms.find(p => it.x + it.w >= p.x && it.x <= p.x + p.w && Math.abs((p.baseY - 14) - it.y) < 60);
+    if (host && host.type === 'moving') it.y = host.y - 14;
+
+    if (player.x + player.w > it.x && player.x < it.x + it.w && player.y + player.h > it.y - 6 && player.y < it.y + it.h) {
+      if (it.type === 'turbo') { turboTimer = 90; playTone(620, 'sawtooth', 0.3); }
+      else if (it.type === 'bounce') { player.vy = -19.5; player.jumps = 1; playTone(520, 'triangle', 0.25); }
+      else if (it.type === 'magnet') { magTimer = 280; playTone(480, 'sine', 0.25); }
+      else if (it.type === 'shield') { hasShield = true; playTone(680, 'triangle', 0.25); }
+      addParticles(it.x, it.y, '#4ade80', 15);
+      items.splice(i, 1);
+      continue;
+    }
+    if (it.x + it.w < -50) items.splice(i, 1);
+  }
+
+  for (let i = coins.length - 1; i >= 0; i--) {
+    const c = coins[i];
+    c.x -= currentSpeed;
+    if (magTimer > 0) {
+      c.x += (player.x + player.w / 2 - c.x) * 0.14;
+      c.y += (player.y + player.h / 2 - c.y) * 0.14;
+    }
+    if (Math.hypot((player.x + player.w / 2) - c.x, (player.y + player.h / 2) - c.y) < player.w / 2 + c.r + 8) {
+      totalCoins++;
+      localStorage.setItem('koloko_coins', totalCoins);
+      updateUI();
+      playTone(880, 'sine', 0.1);
+      addParticles(c.x, c.y, '#facc15', 8);
+      coins.splice(i, 1);
+      continue;
+    }
+    if (c.x < -50) coins.splice(i, 1);
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const pt = particles[i];
+    pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+    if (pt.life <= 0) particles.splice(i, 1);
+  }
+
+  if (player.y > H + 50) gameOver();
+}
+
+function draw() {
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+  ctx.lineWidth = 1;
+  const offset = (distance * 15) % 50;
+  for (let x = -offset; x < W; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  for (const p of platforms) {
+    if (p.type === 'normal') ctx.fillStyle = '#38bdf8';
+    else if (p.type === 'moving') ctx.fillStyle = '#facc15';
+    else if (p.type === 'fragile') ctx.fillStyle = p.falling ? '#ef4444' : '#f87171';
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(p.x, p.y, p.w, p.h, 6);
     else ctx.rect(p.x, p.y, p.w, p.h);
     ctx.fill();
   }
 
-  for (const it of items) {
-    ctx.fillStyle = it.type === 'turbo' ? '#4ade80' : '#c084fc';
+  ctx.fillStyle = '#ef4444';
+  for (const s of spikes) {
     ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(it.x, it.y, it.w, it.h, 4);
-    else ctx.rect(it.x, it.y, it.w, it.h);
+    ctx.moveTo(s.x, s.y + s.h);
+    ctx.lineTo(s.x + s.w / 2, s.y);
+    ctx.lineTo(s.x + s.w, s.y + s.h);
+    ctx.closePath();
     ctx.fill();
+  }
+
+  ctx.font = '14px sans-serif';
+  ctx.textAlign = 'center';
+  for (const it of items) {
+    const icons = { turbo: '⚡', bounce: '🟣', magnet: '🧲', shield: '🛡️' };
+    ctx.fillText(icons[it.type], it.x + it.w / 2, it.y + 10);
   }
 
   for (const c of coins) {
@@ -341,31 +736,36 @@ function draw() {
     ctx.beginPath();
     ctx.arc(c.x, c.y + Math.sin(frame * 0.1 + c.x) * 4, c.r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#fef08a';
-    ctx.lineWidth = 2;
-    ctx.stroke();
   }
 
   for (const pt of particles) {
     ctx.fillStyle = pt.color;
-    ctx.globalAlpha = pt.life / 25;
+    ctx.globalAlpha = pt.life / 24;
     ctx.fillRect(pt.x, pt.y, 4, 4);
   }
   ctx.globalAlpha = 1;
 
   player.trail.forEach((t, idx) => {
-    ctx.fillStyle = turboTimer > 0 ? 'rgba(74, 222, 128, 0.25)' : 'rgba(56, 189, 248, 0.2)';
+    ctx.fillStyle = turboTimer > 0 ? 'rgba(74, 222, 128, 0.25)' : 'rgba(56, 189, 248, 0.18)';
     ctx.fillRect(t.x - (8 - idx) * 3, t.y + 4, player.w - 8, player.h - 8);
   });
 
-  ctx.fillStyle = turboTimer > 0 ? '#4ade80' : '#38bdf8';
+  ctx.fillStyle = turboTimer > 0 ? '#4ade80' : player.color;
   ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(player.x, player.y, player.w, player.h, 8);
   else ctx.rect(player.x, player.y, player.w, player.h);
   ctx.fill();
 
-  ctx.fillStyle = '#0f172a';
+  ctx.fillStyle = player.eye;
   ctx.fillRect(player.x + 18, player.y + 7, 10, 6);
+
+  if (hasShield) {
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(player.x + player.w / 2, player.y + player.h / 2, 23, 0, Math.PI * 2);
+    ctx.stroke();
+  }
 }
 
 function loop() {
@@ -377,4 +777,3 @@ function loop() {
 </script>
 </body>
 </html>
-
