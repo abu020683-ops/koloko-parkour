@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KOLOKO DASH: SUBZERO PHONK</title>
+  <title>KOLOKO DASH: SUBZERO 100.0</title>
   <style>
     * {
       margin: 0;
@@ -16,7 +16,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #120024;
+      background: #0d001a;
       font-family: 'Arial Black', Impact, sans-serif;
     }
     canvas {
@@ -39,29 +39,39 @@
 
     /* 1-ЭКРАН: БАШКЫ МЕНЮ */
     #mainMenu {
-      background: linear-gradient(180deg, #b80d8a 0%, #7d065d 100%);
+      background: radial-gradient(circle at center, #b80d8a 0%, #3b0047 100%);
       pointer-events: auto;
+    }
+    .version-badge {
+      background: #ffe600;
+      color: #000;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 2px solid #000;
+      font-size: 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 0 #000;
     }
     .title-box {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .title-main {
-      font-size: clamp(32px, 7vw, 64px);
+      font-size: clamp(32px, 7vw, 62px);
       color: #7dff3b;
       text-shadow: 0 5px 0 #1b4d00, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000;
       letter-spacing: 2px;
     }
     .title-sub {
-      font-size: clamp(20px, 4.5vw, 38px);
+      font-size: clamp(18px, 4vw, 34px);
       color: #2ce6ff;
       text-shadow: 0 4px 0 #004466, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
-      margin-top: -5px;
+      margin-top: -4px;
     }
     .menu-buttons {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
     }
     .btn-icon {
       width: 72px;
@@ -116,11 +126,17 @@
       background: #00e5ff;
       border: 3px solid #000;
     }
+    .stats-row {
+      margin-top: 18px;
+      color: #ffe600;
+      font-size: 14px;
+      text-shadow: 1px 2px 0 #000;
+    }
     .bottom-bar {
       position: absolute;
       bottom: 18px;
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
       padding: 0 10px;
@@ -130,7 +146,7 @@
       color: #fff;
       border: 3px solid #000;
       border-radius: 12px;
-      padding: 9px 15px;
+      padding: 9px 14px;
       font-size: 13px;
       text-shadow: 1px 2px 0 #000;
       box-shadow: 0 4px 0 #004e66;
@@ -146,7 +162,7 @@
 
     /* 2-ЭКРАН: ДЕҢГЭЭЛ ТАНДОО */
     #levelMenu {
-      background: linear-gradient(180deg, #0038d6 0%, #001c75 100%);
+      background: linear-gradient(180deg, #0038d6 0%, #001452 100%);
       pointer-events: auto;
     }
     .back-btn {
@@ -169,60 +185,65 @@
     .level-card-row {
       display: flex;
       align-items: center;
-      gap: 20px;
-      width: 90%;
+      gap: 14px;
+      width: 94%;
       max-width: 600px;
       justify-content: center;
     }
     .arrow-btn {
-      font-size: 46px;
+      font-size: 44px;
       color: #fff;
       text-shadow: 0 4px 0 #000;
       cursor: pointer;
-      padding: 10px;
+      padding: 8px;
     }
     .level-card {
       flex: 1;
-      background: rgba(0, 12, 60, 0.8);
+      background: rgba(0, 12, 60, 0.88);
       border: 4px solid #000;
       border-radius: 16px;
-      padding: 22px 18px;
+      padding: 20px 14px;
       text-align: center;
       cursor: pointer;
       box-shadow: 0 6px 0 #000829;
     }
     .level-title {
-      font-size: clamp(24px, 5vw, 38px);
+      font-size: clamp(22px, 5vw, 36px);
       color: #fff;
       text-shadow: 0 3px 0 #000;
     }
     .level-diff {
       color: #7dff3b;
-      font-size: 15px;
+      font-size: 14px;
       margin-bottom: 6px;
       text-shadow: 1px 1px 0 #000;
     }
     .level-song {
       color: #ffe600;
-      font-size: 14px;
+      font-size: 13px;
       margin-top: 8px;
       text-shadow: 1px 1px 0 #000;
     }
+    .coins-display {
+      margin-top: 10px;
+      font-size: 18px;
+      letter-spacing: 4px;
+    }
     .progress-wrap {
-      width: 80%;
+      width: 82%;
       max-width: 420px;
-      margin-top: 18px;
+      margin-top: 16px;
       text-align: center;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       text-shadow: 1px 2px 0 #000;
     }
     .progress-bar {
       width: 100%;
-      height: 22px;
+      height: 20px;
       background: #000d3d;
       border: 3px solid #000;
-      border-radius: 11px;
+      border-radius: 10px;
       overflow: hidden;
       margin-top: 6px;
       position: relative;
@@ -236,45 +257,61 @@
     .progress-text {
       position: absolute;
       inset: 0;
-      line-height: 16px;
-      font-size: 12px;
+      line-height: 14px;
+      font-size: 11px;
     }
 
-    /* 3-ЭКРАН: ОЮН HUD */
+    /* 3-ЭКРАН: GEOMETRY DASH ОЮН ИЧИ */
     #hud {
       justify-content: space-between;
       align-items: stretch;
-      padding: 15px;
+      padding: 12px 16px;
     }
     .hud-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       width: 100%;
+      gap: 10px;
+    }
+    .top-progress-container {
+      flex: 1;
+      max-width: 340px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .top-progress-bar {
+      width: 100%;
+      height: 14px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 2px solid #fff;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .top-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00e5ff, #7dff3b);
     }
     .hud-percent {
       color: #fff;
-      font-size: 20px;
-      text-shadow: 2px 2px 0 #000;
-    }
-    .hud-track-name {
-      color: #ffe600;
       font-size: 13px;
-      text-shadow: 1px 1px 0 #000;
+      text-shadow: 1px 2px 0 #000;
+      margin-top: 2px;
     }
     .hud-controls {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       pointer-events: auto;
     }
     .hud-btn {
-      height: 44px;
-      padding: 0 12px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 3px solid #fff;
+      height: 40px;
+      padding: 0 11px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 2.5px solid #fff;
       border-radius: 10px;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-family: inherit;
       cursor: pointer;
     }
@@ -286,13 +323,14 @@
 
   <!-- 1-ЭКРАН: БАШКЫ МЕНЮ -->
   <div id="mainMenu" class="ui-layer">
+    <div class="version-badge">VERSION 100.0 • ULTIMATE EDITION</div>
     <div class="title-box">
       <div class="title-main">KOLOKO DASH</div>
       <div class="title-sub">SUBZERO PHONK</div>
     </div>
 
     <div class="menu-buttons">
-      <div class="btn-icon" id="charBtn" title="Кубиктин түсү">
+      <div class="btn-icon" id="charBtn" title="Скин алмаштыруу">
         <div class="mini-cube" id="previewCube">
           <div class="mini-cube-inner" id="previewInner"></div>
         </div>
@@ -306,6 +344,8 @@
         <span id="musicIcon" style="font-size: 32px;">🔊</span>
       </div>
     </div>
+
+    <div class="stats-row" id="totalCoinsText">🪙 ТЫЙЫНДАР: 0 / 9</div>
 
     <div class="bottom-bar">
       <button class="pill-btn bg-select" id="bgSwitchBtn">🌆 ФОН: CYBERPUNK ШААР</button>
@@ -322,6 +362,7 @@
         <div class="level-diff" id="levelDiffText">NORMAL • 4 ★</div>
         <div class="level-title" id="levelNameText">PRESS START</div>
         <div class="level-song" id="levelSongText">🎵 ТРЕК: DEMORA PHONK</div>
+        <div class="coins-display" id="levelCoinsText">⚪ ⚪ ⚪</div>
         <div style="color:#00e5ff; font-size:12px; margin-top:8px;">БАСЫП БАШТА</div>
       </div>
       <div class="arrow-btn" id="nextLevelBtn">▶</div>
@@ -337,7 +378,7 @@
 
     <div class="bottom-bar">
       <label class="pill-btn">
-        🎵 БУЛ ДЕҢГЭЭЛГЕ MP3 КОШУУ
+        🎵 ТЕЛЕФОНДОН MP3 ФОНК КОШУУ
         <input type="file" id="mp3Upload" accept="audio/*" style="display:none;" />
       </label>
     </div>
@@ -346,12 +387,15 @@
   <!-- 3-ЭКРАН: ОЮН HUD -->
   <div id="hud" class="ui-layer hidden">
     <div class="hud-top">
-      <div>
+      <div style="color:#ffe600; font-size:12px; text-shadow:1px 1px 0 #000;" id="hudTrackName">🎵 DEMORA</div>
+      <div class="top-progress-container">
+        <div class="top-progress-bar">
+          <div class="top-progress-fill" id="hudProgressBar"></div>
+        </div>
         <div class="hud-percent" id="hudPercent">0%</div>
-        <div class="hud-track-name" id="hudTrackName">🎵 DEMORA PHONK</div>
       </div>
       <div class="hud-controls">
-        <button class="hud-btn" id="inGameBgBtn">🌆 ФОН</button>
+        <button class="hud-btn" id="inGameBgBtn">🌆</button>
         <button class="hud-btn" id="exitGameBtn">❚❚</button>
       </div>
     </div>
@@ -396,12 +440,14 @@
       s: 0.8 + Math.random() * 1.5
     }));
 
+    // КУБИКТИН СКИНДЕРИ
     const skins = [
       { body: '#7dff3b', inner: '#00e5ff' },
       { body: '#ff2a85', inner: '#ffe600' },
       { body: '#00e5ff', inner: '#ffffff' },
       { body: '#ff9900', inner: '#7dff3b' },
-      { body: '#b84dff', inner: '#00ffcc' }
+      { body: '#b84dff', inner: '#00ffcc' },
+      { body: '#ffe600', inner: '#ff0055' }
     ];
     let currentSkin = 0;
 
@@ -411,120 +457,104 @@
       document.getElementById('previewInner').style.background = skins[currentSkin].inner;
     });
 
+    // ДЕҢГЭЭЛДЕР (КУБИК + РАКЕТА ПОРТАЛДАРЫ + АЛТЫН ТЫЙЫНДАР + ЧЫНЫГЫ ФОНК ОБОНДОР)
     const levels = [
       {
         name: 'PRESS START',
         diff: 'NORMAL • 4 ★',
         songName: 'DEMORA PHONK',
-        tempo: 195,
-        bassFreq: 118,
-        melody: [587.33, 587.33, 698.46, 587.33, 783.99, 698.46, 587.33, 523.25],
+        tempo: 155,
+        bassNotes: [55, 55, 0, 55, 65.41, 0, 49, 55, 55, 55, 0, 55, 73.42, 65.41, 49, 55],
+        cowbellNotes: [659.25, 0, 659.25, 783.99, 659.25, 587.33, 659.25, 493.88, 659.25, 0, 783.99, 880.00, 783.99, 659.25, 587.33, 493.88],
         customUrl: null,
-        speed: 5.3,
+        speed: 4.3,
         best: 0,
-        length: 4800,
+        coins: [false, false, false],
+        length: 5600,
         obstacles: [
           { x: 650, type: 'spike' },
           { x: 1050, type: 'block' },
-          { x: 1380, type: 'spike' },
-          { x: 1425, type: 'spike' },
-          { x: 1850, type: 'orb' },
-          { x: 1930, type: 'spike' },
-          { x: 1975, type: 'spike' },
-          { x: 2450, type: 'block' },
-          { x: 2520, type: 'blockHigh' },
-          { x: 3000, type: 'spike' },
-          { x: 3450, type: 'orb' },
-          { x: 3540, type: 'spike' },
-          { x: 3585, type: 'spike' },
-          { x: 4100, type: 'block' },
-          { x: 4450, type: 'spike' }
+          { x: 1072, yOff: 95, type: 'coin', coinIdx: 0 },
+          { x: 1450, type: 'pad' },
+          { x: 1650, type: 'spike' },
+          { x: 1695, type: 'spike' },
+          { x: 2150, type: 'orb' },
+          { x: 2240, type: 'spike' },
+          { x: 2650, type: 'portalShip' },
+          { x: 3050, yOff: 190, type: 'ceilBlock' },
+          { x: 3350, yOff: 90, type: 'coin', coinIdx: 1 },
+          { x: 3500, type: 'blockHigh' },
+          { x: 3950, type: 'portalCube' },
+          { x: 4350, type: 'spike' },
+          { x: 4750, type: 'pad' },
+          { x: 4950, yOff: 120, type: 'coin', coinIdx: 2 },
+          { x: 5200, type: 'spike' }
         ]
       },
       {
         name: 'PHONK DRIFT',
         diff: 'HARD • 6 ★',
         songName: 'TOKYO DRIFT PHONK',
-        tempo: 215,
-        bassFreq: 105,
-        melody: [440.00, 440.00, 523.25, 440.00, 659.25, 587.33, 523.25, 392.00],
+        tempo: 145,
+        bassNotes: [49, 49, 0, 49, 58.27, 0, 43.65, 49, 49, 49, 0, 49, 65.41, 58.27, 43.65, 49],
+        cowbellNotes: [587.33, 0, 587.33, 698.46, 587.33, 523.25, 587.33, 440.00, 587.33, 698.46, 783.99, 698.46, 587.33, 523.25, 440.00, 0],
         customUrl: null,
-        speed: 5.9,
+        speed: 4.7,
         best: 0,
-        length: 5400,
+        coins: [false, false, false],
+        length: 6200,
         obstacles: [
-          { x: 600, type: 'spike' },
-          { x: 645, type: 'spike' },
-          { x: 1100, type: 'orb' },
-          { x: 1180, type: 'spike' },
-          { x: 1225, type: 'spike' },
-          { x: 1700, type: 'block' },
-          { x: 2150, type: 'spike' },
-          { x: 2600, type: 'blockHigh' },
-          { x: 3100, type: 'orb' },
-          { x: 3200, type: 'spike' },
-          { x: 3800, type: 'spike' },
-          { x: 3845, type: 'spike' },
-          { x: 4400, type: 'block' },
-          { x: 4950, type: 'spike' }
+          { x: 620, type: 'spike' },
+          { x: 665, type: 'spike' },
+          { x: 1120, type: 'orb' },
+          { x: 1120, yOff: 145, type: 'coin', coinIdx: 0 },
+          { x: 1220, type: 'spike' },
+          { x: 1700, type: 'pad' },
+          { x: 1920, type: 'blockHigh' },
+          { x: 2450, type: 'portalShip' },
+          { x: 2850, type: 'blockHigh' },
+          { x: 3150, yOff: 200, type: 'ceilBlock' },
+          { x: 3300, yOff: 110, type: 'coin', coinIdx: 1 },
+          { x: 3650, type: 'block' },
+          { x: 4050, type: 'portalCube' },
+          { x: 4450, type: 'spike' },
+          { x: 4495, type: 'spike' },
+          { x: 4950, type: 'orb' },
+          { x: 5350, yOff: 80, type: 'coin', coinIdx: 2 },
+          { x: 5750, type: 'spike' }
         ]
       },
       {
         name: 'SUBZERO RAVE',
-        diff: 'HARDER • 7 ★',
+        diff: 'HARDER • 8 ★',
         songName: 'MONTAGEM BRAZIL PHONK',
-        tempo: 175,
-        bassFreq: 125,
-        melody: [659.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33],
+        tempo: 138,
+        bassNotes: [61.74, 61.74, 0, 61.74, 73.42, 0, 55, 61.74, 61.74, 61.74, 0, 61.74, 82.41, 73.42, 55, 61.74],
+        cowbellNotes: [739.99, 739.99, 0, 739.99, 880.00, 739.99, 659.25, 739.99, 987.77, 880.00, 739.99, 659.25, 739.99, 0, 659.25, 554.37],
         customUrl: null,
-        speed: 6.3,
+        speed: 5.0,
         best: 0,
-        length: 5800,
+        coins: [false, false, false],
+        length: 6600,
         obstacles: [
-          { x: 620, type: 'block' },
+          { x: 600, type: 'block' },
           { x: 980, type: 'spike' },
           { x: 1025, type: 'spike' },
-          { x: 1450, type: 'orb' },
-          { x: 1550, type: 'blockHigh' },
-          { x: 2050, type: 'spike' },
-          { x: 2500, type: 'orb' },
-          { x: 2600, type: 'spike' },
-          { x: 2645, type: 'spike' },
-          { x: 3200, type: 'block' },
-          { x: 3270, type: 'blockHigh' },
-          { x: 3900, type: 'spike' },
-          { x: 4500, type: 'orb' },
-          { x: 4600, type: 'spike' },
-          { x: 5250, type: 'spike' }
-        ]
-      },
-      {
-        name: 'SHADOW NIGHT',
-        diff: 'INSANE • 8 ★',
-        songName: 'MEMPHIS SHADOW PHONK',
-        tempo: 205,
-        bassFreq: 98,
-        melody: [392.00, 466.16, 392.00, 523.25, 392.00, 466.16, 349.23, 392.00],
-        customUrl: null,
-        speed: 6.7,
-        best: 0,
-        length: 6200,
-        obstacles: [
-          { x: 580, type: 'spike' },
-          { x: 625, type: 'spike' },
-          { x: 1050, type: 'blockHigh' },
-          { x: 1500, type: 'orb' },
-          { x: 1600, type: 'spike' },
-          { x: 1645, type: 'spike' },
-          { x: 2200, type: 'block' },
-          { x: 2700, type: 'orb' },
-          { x: 2800, type: 'blockHigh' },
-          { x: 3400, type: 'spike' },
-          { x: 3445, type: 'spike' },
-          { x: 4100, type: 'orb' },
-          { x: 4200, type: 'spike' },
-          { x: 4900, type: 'block' },
-          { x: 5600, type: 'spike' }
+          { x: 1480, type: 'orb' },
+          { x: 1580, type: 'blockHigh' },
+          { x: 1600, yOff: 145, type: 'coin', coinIdx: 0 },
+          { x: 2100, type: 'pad' },
+          { x: 2550, type: 'portalShip' },
+          { x: 2950, yOff: 195, type: 'ceilBlock' },
+          { x: 3250, type: 'blockHigh' },
+          { x: 3550, yOff: 130, type: 'coin', coinIdx: 1 },
+          { x: 3900, yOff: 185, type: 'ceilBlock' },
+          { x: 4300, type: 'portalCube' },
+          { x: 4750, type: 'spike' },
+          { x: 4795, type: 'spike' },
+          { x: 5250, type: 'pad' },
+          { x: 5500, yOff: 120, type: 'coin', coinIdx: 2 },
+          { x: 6050, type: 'spike' }
         ]
       }
     ];
@@ -533,12 +563,24 @@
     let gameState = 'MENU';
     let attempt = 1;
 
+    // ЧЫНЫГЫ PHONK СИНТЕЗАТОР (808 SUB-BASS + DISTORTION + METALLIC COWBELL + HI-HAT)
     let audioCtx = null;
+    let distortionCurve = null;
     let phonkInterval = null;
     let musicEnabled = true;
     let bassPulse = 0;
     let reactiveHue = 280;
     const customAudio = document.getElementById('customAudio');
+
+    function makeDistortionCurve(amount) {
+      const n = 44100;
+      const curve = new Float32Array(n);
+      for (let i = 0; i < n; ++i) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+      }
+      return curve;
+    }
 
     document.getElementById('mp3Upload').addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -556,47 +598,85 @@
       if (!musicEnabled) stopPhonk();
     });
 
-    function playCowbell(time, freq) {
-      if (!audioCtx) return;
+    function playPhonkCowbell(time, freq) {
+      if (!audioCtx || freq <= 0) return;
       const osc1 = audioCtx.createOscillator();
       const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
       const gain = audioCtx.createGain();
+
       osc1.type = 'square';
       osc2.type = 'sawtooth';
       osc1.frequency.setValueAtTime(freq, time);
-      osc2.frequency.setValueAtTime(freq * 1.49, time);
+      osc2.frequency.setValueAtTime(freq * 1.48, time);
 
-      gain.gain.setValueAtTime(0.15, time);
-      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.17);
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(950, time);
+      filter.Q.setValueAtTime(2.5, time);
 
-      osc1.connect(gain);
-      osc2.connect(gain);
+      gain.gain.setValueAtTime(0.22, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
       gain.connect(audioCtx.destination);
 
       osc1.start(time);
       osc2.start(time);
-      osc1.stop(time + 0.18);
-      osc2.stop(time + 0.18);
+      osc1.stop(time + 0.17);
+      osc2.stop(time + 0.17);
     }
 
-    function play808(time, startFreq) {
-      if (!audioCtx) return;
+    function playPhonk808(time, bassFreq) {
+      if (!audioCtx || bassFreq <= 0) return;
       const osc = audioCtx.createOscillator();
+      const shaper = audioCtx.createWaveShaper();
       const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(startFreq, time);
-      osc.frequency.exponentialRampToValueAtTime(36, time + 0.24);
 
-      gain.gain.setValueAtTime(0.38, time);
-      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.34);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(bassFreq * 2.3, time);
+      osc.frequency.exponentialRampToValueAtTime(bassFreq, time + 0.06);
+      osc.frequency.exponentialRampToValueAtTime(34, time + 0.34);
 
-      osc.connect(gain);
+      shaper.curve = distortionCurve;
+      shaper.oversample = '2x';
+
+      gain.gain.setValueAtTime(0.55, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.36);
+
+      osc.connect(shaper);
+      shaper.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(time);
-      osc.stop(time + 0.35);
+      osc.stop(time + 0.37);
 
       bassPulse = 1.0;
       reactiveHue = (reactiveHue + 45) % 360;
+    }
+
+    function playHiHat(time) {
+      if (!audioCtx) return;
+      const bufferSize = audioCtx.sampleRate * 0.04;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.setValueAtTime(7500, time);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.08, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.04);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(time);
     }
 
     function startPhonk() {
@@ -613,23 +693,28 @@
             bassPulse = 1.0;
             reactiveHue = (reactiveHue + 45) % 360;
           }
-        }, 400);
+        }, 380);
         return;
       }
 
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        distortionCurve = makeDistortionCurve(60);
       }
       if (audioCtx.state === 'suspended') audioCtx.resume();
       stopPhonk();
 
-      const melody = lvl.melody;
       let step = 0;
       phonkInterval = setInterval(() => {
         if (!musicEnabled || gameState !== 'PLAYING') return;
         const now = audioCtx.currentTime;
-        playCowbell(now, melody[step % melody.length]);
-        if (step % 2 === 0) play808(now, lvl.bassFreq);
+        const idx = step % lvl.cowbellNotes.length;
+
+        playHiHat(now);
+        playPhonkCowbell(now, lvl.cowbellNotes[idx]);
+        if (step % 2 === 0) {
+          playPhonk808(now, lvl.bassNotes[idx]);
+        }
         step++;
       }, lvl.tempo);
     }
@@ -639,11 +724,18 @@
       if (pauseCustom) customAudio.pause();
     }
 
+    function updateMainStats() {
+      let total = 0;
+      levels.forEach(l => l.coins.forEach(c => { if (c) total++; }));
+      document.getElementById('totalCoinsText').textContent = `🪙 ТЫЙЫНДАР: ${total} / ${levels.length * 3}`;
+    }
+
     function updateLevelUI() {
       const lvl = levels[selectedLevel];
       document.getElementById('levelNameText').textContent = lvl.name;
       document.getElementById('levelDiffText').textContent = lvl.diff;
       document.getElementById('levelSongText').textContent = '🎵 ТРЕК: ' + lvl.songName;
+      document.getElementById('levelCoinsText').textContent = lvl.coins.map(c => c ? '🪙' : '⚪').join(' ');
       document.getElementById('levelProgressFill').style.width = lvl.best + '%';
       document.getElementById('levelProgressText').textContent = lvl.best + '%';
     }
@@ -659,6 +751,7 @@
       document.getElementById('levelMenu').classList.add('hidden');
       document.getElementById('mainMenu').classList.remove('hidden');
       gameState = 'MENU';
+      updateMainStats();
     });
 
     document.getElementById('prevLevelBtn').addEventListener('click', () => {
@@ -687,12 +780,14 @@
     const player = {
       x: 130,
       y: 0,
-      size: 40,
+      size: 38,
       vy: 0,
-      gravity: 0.78,
-      jumpPower: -13.5,
+      gravity: 0.68,
+      jumpPower: -12.6,
       grounded: false,
-      rotation: 0
+      rotation: 0,
+      mode: 'CUBE',
+      trail: []
     };
 
     let cameraX = 0;
@@ -708,19 +803,35 @@
     }
 
     function resetRun() {
-      const groundY = canvas.height * 0.75;
+      const groundY = canvas.height * 0.76;
       player.y = groundY - player.size;
       player.vy = 0;
       player.grounded = true;
       player.rotation = 0;
+      player.mode = 'CUBE';
+      player.trail = [];
       cameraX = 0;
-      particles = [];
     }
 
-    function triggerJump(fromOrb = false) {
-      if (gameState !== 'PLAYING') return;
-      if (player.grounded || fromOrb) {
-        player.vy = player.jumpPower;
+    function spawnExplosion(x, y, color) {
+      for (let i = 0; i < 24; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const spd = 2 + Math.random() * 6;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd,
+          size: 5 + Math.random() * 5,
+          color,
+          life: 1
+        });
+      }
+    }
+
+    function triggerJump(power = player.jumpPower, force = false) {
+      if (gameState !== 'PLAYING' || player.mode !== 'CUBE') return;
+      if (player.grounded || force) {
+        player.vy = power;
         player.grounded = false;
       }
     }
@@ -728,20 +839,20 @@
     window.addEventListener('pointerdown', (e) => {
       if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
       isHoldingJump = true;
-      if (gameState === 'PLAYING') {
+      if (gameState === 'PLAYING' && player.mode === 'CUBE') {
         const lvl = levels[selectedLevel];
-        const groundY = canvas.height * 0.75;
+        const groundY = canvas.height * 0.76;
         for (let obs of lvl.obstacles) {
           if (obs.type === 'orb') {
             const ox = obs.x - cameraX + player.x;
-            const oy = groundY - 75;
-            if (Math.hypot((player.x + 20) - ox, (player.y + 20) - oy) < 55) {
-              triggerJump(true);
+            const oy = groundY - 72;
+            if (Math.hypot((player.x + 19) - ox, (player.y + 19) - oy) < 58) {
+              triggerJump(-13.2, true);
               return;
             }
           }
         }
-        triggerJump(false);
+        triggerJump(player.jumpPower, false);
       }
     });
 
@@ -749,7 +860,7 @@
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Space' || e.code === 'ArrowUp') {
         isHoldingJump = true;
-        triggerJump(false);
+        triggerJump(player.jumpPower, false);
       }
     });
     window.addEventListener('keyup', (e) => {
@@ -758,7 +869,7 @@
 
     function drawBackground(groundY) {
       const mode = bgModes[currentBgIndex].id;
-      bassPulse = Math.max(0, bassPulse - 0.04);
+      bassPulse = Math.max(0, bassPulse - 0.045);
 
       if (mode === 'cyberpunk') {
         const grad = ctx.createLinearGradient(0, 0, 0, groundY);
@@ -865,16 +976,18 @@
       if (gameState !== 'PLAYING') return;
 
       const lvl = levels[selectedLevel];
-      const groundY = canvas.height * 0.75;
+      const groundY = canvas.height * 0.76;
+      const ceilingY = 65;
 
       cameraX += lvl.speed;
 
       const pct = Math.min(100, Math.floor((cameraX / lvl.length) * 100));
       document.getElementById('hudPercent').textContent = pct + '%';
+      document.getElementById('hudProgressBar').style.width = pct + '%';
       if (pct > lvl.best) lvl.best = pct;
 
       if (cameraX >= lvl.length) {
-        alert('КУТТУКТАЙМ! Деңгээлди 100% өттүң!');
+        alert('КУТТУКТАЙМ! 100% ДЕҢГЭЭЛДИ ӨТТҮҢ!');
         stopPhonk();
         document.getElementById('hud').classList.add('hidden');
         document.getElementById('levelMenu').classList.remove('hidden');
@@ -883,17 +996,32 @@
         return;
       }
 
-      if (isHoldingJump && player.grounded) {
-        triggerJump(false);
-      }
+      if (player.mode === 'CUBE') {
+        if (isHoldingJump && player.grounded) {
+          triggerJump(player.jumpPower, false);
+        }
+        player.vy += player.gravity;
+        player.y += player.vy;
 
-      player.vy += player.gravity;
-      player.y += player.vy;
-
-      if (!player.grounded) {
-        player.rotation += 0.11;
+        if (!player.grounded) {
+          player.rotation += 0.10;
+        } else {
+          player.rotation = Math.round(player.rotation / (Math.PI / 2)) * (Math.PI / 2);
+        }
       } else {
-        player.rotation = Math.round(player.rotation / (Math.PI / 2)) * (Math.PI / 2);
+        if (isHoldingJump) {
+          player.vy -= 0.75;
+        } else {
+          player.vy += 0.55;
+        }
+        player.vy = Math.max(-7.5, Math.min(7.5, player.vy));
+        player.y += player.vy;
+        player.rotation = player.vy * 0.06;
+
+        if (player.y < ceilingY) {
+          player.y = ceilingY;
+          player.vy = 0;
+        }
       }
 
       player.grounded = false;
@@ -903,21 +1031,15 @@
         player.grounded = true;
       }
 
-      if (player.grounded && Math.random() < 0.6) {
-        particles.push({
-          x: player.x,
-          y: player.y + player.size - 6,
-          vx: -2 - Math.random() * 2,
-          vy: -Math.random() * 2,
-          life: 1
-        });
-      }
+      player.trail.push({ x: player.x + 10, y: player.y + player.size / 2 });
+      if (player.trail.length > 15) player.trail.shift();
 
       const theme = drawBackground(groundY);
+      const skin = skins[currentSkin];
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 34px Arial Black';
-      ctx.fillText('Attempt ' + attempt, 220 - cameraX * 0.8, groundY - 170);
+      ctx.font = 'bold 32px Arial Black';
+      ctx.fillText('Attempt ' + attempt, 220 - cameraX * 0.8, groundY - 165);
 
       ctx.fillStyle = theme.groundBg;
       ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
@@ -942,7 +1064,7 @@
 
       for (let obs of lvl.obstacles) {
         const screenX = obs.x - cameraX + player.x;
-        if (screenX < -80 || screenX > canvas.width + 80) continue;
+        if (screenX < -90 || screenX > canvas.width + 90) continue;
 
         if (obs.type === 'spike') {
           ctx.fillStyle = '#000000';
@@ -950,48 +1072,68 @@
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.moveTo(screenX, groundY);
-          ctx.lineTo(screenX + 20, groundY - 40);
-          ctx.lineTo(screenX + 40, groundY);
+          ctx.lineTo(screenX + 19, groundY - 38);
+          ctx.lineTo(screenX + 38, groundY);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
 
           if (
             player.x + player.size - 10 > screenX + 8 &&
-            player.x + 10 < screenX + 32 &&
-            player.y + player.size - 6 > groundY - 32
+            player.x + 10 < screenX + 30 &&
+            player.y + player.size - 6 > groundY - 30
           ) {
+            spawnExplosion(player.x + 19, player.y + 19, skin.body);
             attempt++;
             resetRun();
             return;
           }
         } else if (obs.type === 'block' || obs.type === 'blockHigh') {
-          const bh = obs.type === 'blockHigh' ? 80 : 42;
+          const bh = obs.type === 'blockHigh' ? 78 : 42;
           const by = groundY - bh;
 
           ctx.fillStyle = '#000000';
           ctx.strokeStyle = theme.neon;
           ctx.lineWidth = 3;
-          ctx.fillRect(screenX, by, 45, bh);
-          ctx.strokeRect(screenX, by, 45, bh);
+          ctx.fillRect(screenX, by, 44, bh);
+          ctx.strokeRect(screenX, by, 44, bh);
 
           if (
             player.x + player.size > screenX + 4 &&
-            player.x < screenX + 41 &&
+            player.x < screenX + 40 &&
             player.y + player.size > by
           ) {
-            if (player.y + player.size - player.vy <= by + 12) {
+            if (player.y + player.size - player.vy <= by + 13) {
               player.y = by - player.size;
               player.vy = 0;
               player.grounded = true;
             } else {
+              spawnExplosion(player.x + 19, player.y + 19, skin.body);
               attempt++;
               resetRun();
               return;
             }
           }
+        } else if (obs.type === 'ceilBlock') {
+          const by = groundY - obs.yOff;
+          ctx.fillStyle = '#000000';
+          ctx.strokeStyle = '#ff0077';
+          ctx.lineWidth = 3;
+          ctx.fillRect(screenX, 0, 44, by);
+          ctx.strokeRect(screenX, 0, 44, by);
+
+          if (
+            player.x + player.size - 6 > screenX &&
+            player.x + 6 < screenX + 44 &&
+            player.y + 6 < by
+          ) {
+            spawnExplosion(player.x + 19, player.y + 19, skin.body);
+            attempt++;
+            resetRun();
+            return;
+          }
         } else if (obs.type === 'orb') {
-          const oy = groundY - 75;
+          const oy = groundY - 72;
           ctx.strokeStyle = '#7dff3b';
           ctx.lineWidth = 4;
           ctx.beginPath();
@@ -1000,37 +1142,111 @@
 
           ctx.fillStyle = 'rgba(125, 255, 59, 0.25)';
           ctx.fill();
+        } else if (obs.type === 'pad') {
+          ctx.fillStyle = '#ffe600';
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = '#ffe600';
+          ctx.beginPath();
+          ctx.arc(screenX + 18, groundY, 16, Math.PI, 0);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          if (
+            player.x + player.size > screenX &&
+            player.x < screenX + 36 &&
+            player.y + player.size >= groundY - 14
+          ) {
+            triggerJump(-16.2, true);
+          }
+        } else if (obs.type === 'portalShip' || obs.type === 'portalCube') {
+          const isShip = obs.type === 'portalShip';
+          const pColor = isShip ? '#ff00cc' : '#7dff3b';
+          ctx.strokeStyle = pColor;
+          ctx.lineWidth = 6;
+          ctx.shadowBlur = 18;
+          ctx.shadowColor = pColor;
+          ctx.beginPath();
+          ctx.ellipse(screenX + 15, groundY - 110, 18, 95, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          if (Math.abs(player.x - screenX) < 25) {
+            player.mode = isShip ? 'SHIP' : 'CUBE';
+          }
+        } else if (obs.type === 'coin') {
+          if (!lvl.coins[obs.coinIdx]) {
+            const cy = groundY - obs.yOff;
+            ctx.fillStyle = '#ffe600';
+            ctx.strokeStyle = '#ff8800';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(screenX, cy, 14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            if (Math.hypot((player.x + 19) - screenX, (player.y + 19) - cy) < 34) {
+              lvl.coins[obs.coinIdx] = true;
+              spawnExplosion(screenX, cy, '#ffe600');
+            }
+          }
         }
       }
+
+      for (let i = 0; i < player.trail.length; i++) {
+        const t = player.trail[i];
+        ctx.fillStyle = skin.inner;
+        ctx.globalAlpha = (i / player.trail.length) * 0.45;
+        const sz = (i / player.trail.length) * 22;
+        ctx.fillRect(t.x - (player.trail.length - i) * 3, t.y - sz / 2, sz, sz);
+      }
+      ctx.globalAlpha = 1;
 
       for (let i = particles.length - 1; i >= 0; i--) {
         let p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.life -= 0.05;
+        p.life -= 0.04;
         if (p.life <= 0) {
           particles.splice(i, 1);
           continue;
         }
-        ctx.fillStyle = `rgba(125, 255, 59, ${p.life})`;
-        ctx.fillRect(p.x, p.y, 6, 6);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.life;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
       }
+      ctx.globalAlpha = 1;
 
-      const skin = skins[currentSkin];
       ctx.save();
       ctx.translate(player.x + player.size / 2, player.y + player.size / 2);
       ctx.rotate(player.rotation);
 
-      ctx.fillStyle = skin.body;
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 3;
-      ctx.fillRect(-player.size / 2, -player.size / 2, player.size, player.size);
-      ctx.strokeRect(-player.size / 2, -player.size / 2, player.size, player.size);
+      if (player.mode === 'CUBE') {
+        ctx.fillStyle = skin.body;
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 3;
+        ctx.fillRect(-player.size / 2, -player.size / 2, player.size, player.size);
+        ctx.strokeRect(-player.size / 2, -player.size / 2, player.size, player.size);
 
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(-11, -11, 22, 22);
-      ctx.fillStyle = skin.inner;
-      ctx.fillRect(-6, -6, 12, 12);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(-10, -10, 20, 20);
+        ctx.fillStyle = skin.inner;
+        ctx.fillRect(-5, -5, 10, 10);
+      } else {
+        ctx.fillStyle = skin.body;
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-22, 12);
+        ctx.lineTo(24, 2);
+        ctx.lineTo(-16, -14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = skin.inner;
+        ctx.fillRect(-10, -14, 14, 14);
+        ctx.strokeRect(-10, -14, 14, 14);
+      }
 
       ctx.restore();
     }
